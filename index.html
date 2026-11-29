@@ -2,7 +2,7 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#30243f"><title>牡丹アニメ工房 v27</title>
+<meta name="theme-color" content="#30243f"><title>牡丹アニメ工房 v28</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#17131e;color:#fff8ff;font-family:-apple-system,BlinkMacSystemFont,sans-serif}
 header{padding:25px 15px;text-align:center;background:#493451}h1{margin:0 0 6px;font-size:25px}header p{margin:0;font-size:13px;color:#f2dced}
@@ -13,7 +13,7 @@ h2{font-size:17px;color:#f0a9d0;margin:0 0 9px}.hint,.small{font-size:13px;line-
 .pick input{position:absolute;width:1px;height:1px;opacity:0}#status{font-size:13px;color:#f4c9e2;margin:12px 0;min-height:1.5em}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.empty{grid-column:1/-1;text-align:center;padding:22px 8px;border:1px dashed #715d7d;border-radius:10px;color:#b9aabd;font-size:13px}
 .item{background:#17131e;border:1px solid #594765;border-radius:10px;overflow:hidden}.item img{width:100%;height:165px;object-fit:contain;display:block;background:#100d14}
-.meta{padding:7px;font-size:12px;color:#cbbdce;overflow-wrap:anywhere}.item button{width:100%;border-radius:0;background:#493344;color:white;font-size:12px;min-height:36px}
+.meta{padding:7px;font-size:12px;color:#cbbdce;overflow-wrap:anywhere}.item button{border-radius:0;background:#493344;color:white;font-size:12px;min-height:36px}.item-actions{display:flex;gap:1px}.item-actions button{flex:1;padding:8px 4px}.item-actions .delete-photo{background:#5a3548}
 textarea{width:100%;min-height:260px;background:#17131e;color:white;border:1px solid #9a719f;border-radius:10px;padding:14px;font:15px/1.8 sans-serif;resize:vertical;display:block}textarea:focus{outline:2px solid #efa5ce;outline-offset:2px}.editor-info{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:8px 2px;color:#cbbdce;font-size:12px}.editor-tools{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
 footer{text-align:center;color:#9f91a7;font-size:11px;padding:10px}@media(min-width:560px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 
@@ -41,8 +41,8 @@ footer{text-align:center;color:#9f91a7;font-size:11px;padding:10px}@media(min-wi
 <main>
 <section class="panel"><h2>① 画像を取り込む</h2><p class="hint">ゼタの会話画面やキャラクター設定のスクリーンショットを選んでね。複数枚まとめて取り込めるよ。</p>
 <div class="actions"><label class="pick">写真を選んで取り込む<input id="picker" type="file" accept="image/*" multiple></label><button class="secondary" id="save">写真と台本を保存</button><button class="secondary" id="restore">以前保存したデータを復元</button><button class="secondary" id="diagnose">保存状態を確認</button><button class="secondary" id="exportBackup">バックアップを書き出す</button><label class="pick">バックアップから復元<input id="importBackup" type="file" accept=".json,application/json"></label></div><div id="diagnostic" class="small" aria-live="polite" style="display:none;margin-top:10px;padding:10px;background:#1b1622;border-radius:9px;overflow-wrap:anywhere"></div>
-<div id="status" role="status">まだ画像は選ばれていません。</div><div id="gallery" class="grid"><div class="empty">ここに選んだ写真が表示されます</div></div>
-<div class="actions" style="margin-top:12px"><button class="danger" id="clear">画像をすべて消す</button></div><p class="small">写真を選ぶと、この画面にすぐ表示されます。Safariとホーム画面アプリの間でデータを移すときは「バックアップを書き出す」と「バックアップから復元」を使ってね。残しておきたい写真は「写真と台本を保存」を押してね。「以前保存したデータを復元」は、保存済みの内容で今の画面を入れ替える機能です。ブラウザのデータ消去や容量制限には注意してね。</p></section>
+<div id="status" role="status">まだ画像は選ばれていません。</div><div id="photoCount" class="small" aria-live="polite">登録写真：0枚</div><div id="gallery" class="grid"><div class="empty">ここに選んだ写真が表示されます</div></div>
+<div class="actions" style="margin-top:12px"><button class="danger" id="clear">画像をすべて消す</button></div><p class="small">写真を選ぶと、この画面にすぐ表示されます。写真が複数ある場合は、各写真の「前へ」「後へ」で物語の順番を整えられます。Safariとホーム画面アプリの間でデータを移すときは「バックアップを書き出す」と「バックアップから復元」を使ってね。残しておきたい写真は「写真と台本を保存」を押してね。「以前保存したデータを復元」は、保存済みの内容で今の画面を入れ替える機能です。ブラウザのデータ消去や容量制限には注意してね。</p></section>
 <section class="panel"><h2>② 写真を確認する</h2><p class="hint">取り込んだ写真が横に並びます。タップすると拡大表示できるので、セリフや場面の内容を確認してね。</p><div id="reviewPhotosTop" class="review-photos"><div class="review-empty">写真を取り込むと、ここに表示されます。</div></div></section>
 <section class="panel"><h2>③ 台本メモ・編集</h2><p class="hint">写真を上、台本入力欄を下に配置して、確認しながら編集しやすくしたよ。セリフや場面描写を入力・修正してね。写真の小さな画像をタップすると拡大できるよ。読み取り間違いを避けるため、自動OCRは外してあります。編集した内容は「写真と台本を保存」で保存できます。</p><div class="review-area">
 <p class="small"><strong>写真を確認しながら編集</strong>：下の写真をタップすると大きく表示できます。下の写真一覧から選ぶと、上のプレビューが切り替わるよ。そのすぐ下の台本メモに入力してね。</p>
@@ -54,8 +54,8 @@ footer{text-align:center;color:#9f91a7;font-size:11px;padding:10px}@media(min-wi
 <div id="reviewPhotos" class="review-photos"><div class="review-empty">写真を取り込むと、ここに確認用の写真が表示されます。</div></div>
 </div>
 <textarea id="script" placeholder="ここに会話や台本を入力できます。読み取った文章を自由に修正してね。" aria-label="台本全体の編集欄"></textarea><div class="editor-info"><span id="charCount">0文字</span><span>編集内容は自動保存されません。「写真と台本を保存」を押してね。</span></div><div class="editor-tools"><button class="secondary" id="confirmScriptEdit">編集を確定</button><button class="secondary" id="cancelScriptEdit">キャンセル</button><button class="secondary" id="copy">台本をコピー</button><button class="secondary" id="txt">台本をテキスト保存</button><button class="danger" id="clearScript">台本を空にする</button></div></section>
-<section class="panel"><h2>④ 次の制作ステップ</h2><ul class="small"><li>キャラクター設定・立ち絵の管理</li><li>画像ごとの台本整理</li><li>シーンごとの台本整理</li><li>音声・動画制作に渡す素材づくり</li></ul><p class="small">写真の取り込み・確認・保存・復元、台本メモの編集、バックアップの書き出し・読み込み機能を含みます。自動OCRと動画生成機能は含まれていません。</p></section>
-</main><footer>牡丹アニメ工房・試作版 27.0（バックアップ受け渡し対応版）</footer>
+<section class="panel"><h2>④ 次の制作ステップ</h2><ul class="small"><li>キャラクター設定・立ち絵の管理</li><li>画像ごとの台本整理</li><li>シーンごとの台本整理</li><li>音声・動画制作に渡す素材づくり</li></ul><p class="small">写真の取り込み・確認・順番整理・保存・復元、台本メモの編集、バックアップの書き出し・読み込み機能を含みます。自動OCRと動画生成機能は含まれていません。</p></section>
+</main><footer>牡丹アニメ工房・試作版 28.0（写真の順番整理対応版）</footer>
 <div id="photoViewer" class="photo-viewer" role="dialog" aria-modal="true" aria-label="写真の拡大表示">
 <button type="button" class="secondary" id="closePhotoViewer">閉じる ✕</button>
 <img id="photoViewerImage" alt="確認用の拡大写真">
@@ -132,14 +132,14 @@ function renderReviewPhotos(){
   reviewPhotos.append(button); reviewPhotosTop.append(topButton);
  });
 }
-function render(){gallery.innerHTML='';renderReviewPhotos();if(!images.length){gallery.innerHTML='<div class="empty">ここに選んだ写真が表示されます</div>';return}images.forEach((x,i)=>{const card=document.createElement('div');card.className='item';const img=document.createElement('img');img.src=x.data;img.alt=x.name;const meta=document.createElement('div');meta.className='meta';meta.textContent=(i+1)+'枚目：'+x.name;const del=document.createElement('button');del.textContent='この画像を削除';del.onclick=()=>{images.splice(i,1);render();say('画像を1枚削除しました。')};card.append(img,meta,del);gallery.append(card)})}
+function render(){gallery.innerHTML='';renderReviewPhotos();document.getElementById('photoCount').textContent='登録写真：'+images.length+'枚';if(!images.length){gallery.innerHTML='<div class="empty">ここに選んだ写真が表示されます</div>';return}images.forEach((x,i)=>{const card=document.createElement('div');card.className='item';const img=document.createElement('img');img.src=x.data;img.alt=x.name;const meta=document.createElement('div');meta.className='meta';meta.textContent=(i+1)+'枚目：'+x.name;const actions=document.createElement('div');actions.className='item-actions';const prev=document.createElement('button');prev.type='button';prev.textContent='↑ 前へ';prev.disabled=i===0;prev.style.opacity=i===0?'.45':'1';prev.onclick=()=>{if(i===0)return;[images[i-1],images[i]]=[images[i],images[i-1]];selectedPhotoIndex=selectedPhotoIndex===i?i-1:selectedPhotoIndex===i-1?i:selectedPhotoIndex;render();say('写真の順番を入れ替えました。保存する場合は「写真と台本を保存」を押してね。')};const next=document.createElement('button');next.type='button';next.textContent='↓ 後へ';next.disabled=i===images.length-1;next.style.opacity=i===images.length-1?'.45':'1';next.onclick=()=>{if(i>=images.length-1)return;[images[i+1],images[i]]=[images[i],images[i+1]];selectedPhotoIndex=selectedPhotoIndex===i?i+1:selectedPhotoIndex===i+1?i:selectedPhotoIndex;render();say('写真の順番を入れ替えました。保存する場合は「写真と台本を保存」を押してね。')};const del=document.createElement('button');del.type='button';del.className='delete-photo';del.textContent='削除';del.onclick=()=>{images.splice(i,1);if(selectedPhotoIndex>i)selectedPhotoIndex--;else if(selectedPhotoIndex===i)selectedPhotoIndex=Math.min(i,images.length-1);render();say('画像を1枚削除しました。保存する場合は「写真と台本を保存」を押してね。')};actions.append(prev,next,del);card.append(img,meta,actions);gallery.append(card)})}
 picker.addEventListener('change',()=>{const files=Array.from(picker.files||[]).filter(f=>f.type.startsWith('image/'));if(!files.length){say('画像が選択されませんでした。');return}let left=files.length,added=0;say(files.length+'枚の画像を読み込んでいます…');files.forEach(file=>{const r=new FileReader();r.onload=()=>{images.push({name:file.name,data:r.result});added++;left--;if(!left){render();say(added+'枚の画像を取り込みました。画面に表示されています。')}};r.onerror=()=>{left--;if(!left){render();say(added+'枚を取り込みました。')}};r.readAsDataURL(file)});picker.value=''});
-document.getElementById('save').onclick=async()=>{const data={images,script:script.value,savedAt:new Date().toISOString(),version:27};let dbSaved=false,legacySaved=false;try{await writeProjectDB(data);dbSaved=true;}catch(e){}try{localStorage.setItem('botanImages',JSON.stringify(images));localStorage.setItem('botanScript',script.value);legacySaved=true;}catch(e){}if(dbSaved||legacySaved){confirmedScript=script.value;script.dataset.editing='';say(dbSaved&&legacySaved?'写真と台本を保存しました。':'写真と台本を保存しました。（大容量対応の保存先を使用）');}else{say('保存できませんでした。写真の枚数を減らすか、画像サイズを小さくして試してください。')}};
+document.getElementById('save').onclick=async()=>{const data={images,script:script.value,savedAt:new Date().toISOString(),version:28};let dbSaved=false,legacySaved=false;try{await writeProjectDB(data);dbSaved=true;}catch(e){}try{localStorage.setItem('botanImages',JSON.stringify(images));localStorage.setItem('botanScript',script.value);legacySaved=true;}catch(e){}if(dbSaved||legacySaved){confirmedScript=script.value;script.dataset.editing='';say(dbSaved&&legacySaved?'写真と台本を保存しました。':'写真と台本を保存しました。（大容量対応の保存先を使用）');}else{say('保存できませんでした。写真の枚数を減らすか、画像サイズを小さくして試してください。')}};
 document.getElementById('restore').onclick=async()=>{if(images.length&&!confirm('今、画面に表示されている写真を、以前保存した写真に入れ替えますか？'))return;say('保存データを確認しています…');let dbError='';try{let data=null,restoreSource='';try{const dbData=await readProjectDB();if(dbData){try{data=validateProject(dbData);restoreSource='IndexedDB';}catch(e){dbError='大容量保存データの形式が合いませんでした。';}}}catch(e){dbError='大容量保存先を読み込めませんでした。';}if(!data){try{const legacyData=readLegacyProject();if(legacyData){data=validateProject(legacyData);restoreSource='localStorage（旧形式）';}}catch(e){if(!dbError)dbError='通常保存データの形式を確認できませんでした。';}}if(!data){say(dbError||'このブラウザには復元できる保存データがありません。');return;}const restoredImages=data.images.slice();const restoredScript=data.script;images=restoredImages;script.value=restoredScript;confirmedScript=restoredScript;script.dataset.editing='';updateCharCount();render();const savedVersion=data.version==null?'不明（旧形式の可能性）':'v'+data.version;const savedAt=data.savedAt?new Date(data.savedAt).toLocaleString('ja-JP'):'記録なし';say('復元しました｜写真：'+images.length+'枚｜台本：'+script.value.length+'文字｜保存元：'+restoreSource+'｜保存版：'+savedVersion+'｜保存日時：'+savedAt);}catch(e){say('保存データを読み込めませんでした。元の画面の写真と台本はそのまま残しています。')}};
 
 // Safariとホーム画面アプリの保存領域が分かれている場合に備え、JSONバックアップで安全に受け渡す
 document.getElementById('exportBackup').addEventListener('click',()=>{
- const backup={app:'botan-anime-studio',backupVersion:1,sourceVersion:27,images,script:script.value,savedAt:new Date().toISOString()};
+ const backup={app:'botan-anime-studio',backupVersion:1,sourceVersion:28,images,script:script.value,savedAt:new Date().toISOString()};
  try{
   const blob=new Blob([JSON.stringify(backup)],{type:'application/json'});
   const url=URL.createObjectURL(blob);
@@ -157,7 +157,7 @@ document.getElementById('importBackup').addEventListener('change',async()=>{
   const raw=JSON.parse(await file.text());
   const data=validateProject(raw&&raw.app==='botan-anime-studio'?{images:raw.images,script:raw.script,savedAt:raw.savedAt,version:raw.sourceVersion}:raw);
   if(!confirm('バックアップの写真'+data.images.length+'枚と台本'+data.script.length+'文字を、この画面に読み込みますか？'))return;
-  const imported={images:data.images,script:data.script,savedAt:data.savedAt||new Date().toISOString(),version:27};
+  const imported={images:data.images,script:data.script,savedAt:data.savedAt||new Date().toISOString(),version:28};
   let dbSaved=false,legacySaved=false;
   try{await writeProjectDB(imported);dbSaved=true;}catch(e){}
   try{localStorage.setItem('botanImages',JSON.stringify(imported.images));localStorage.setItem('botanScript',imported.script);legacySaved=true;}catch(e){}
